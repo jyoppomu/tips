@@ -1,0 +1,25 @@
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[settings]
+idiomatic_version_file_enable_tools = ['node']
+task.source_freshness_hash_contents = true
+
+[hooks]
+postinstall = { task = "setup" }
+
+[tasks.setup]
+description = "Install Node.js dependencies and Git hooks if their inputs changed"
+depends = ["setup:*"]
+hide = true
+
+[tasks."setup:npm"]
+sources = ["package-lock.json", "package.json"]
+outputs = ["node_modules/.package-lock.json"]
+run = "npm install"
+hide = true
+
+[tasks."setup:husky"]
+run = "husky"
+depends = ["setup:npm"]
+hide = true
